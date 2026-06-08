@@ -13,7 +13,7 @@ A productivity extension for Data Scientists and MLOps Engineers to streamline l
 - Quick-Toggle Modes: Use the VS Code Command Palette to instantly switch between generating a full Pandas boilerplate or just a raw relative file path variable.
 
 ### How to Use It
-
+<img width="1546" height="821" alt="Animation" src="https://github.com/user-attachments/assets/4c257188-2912-48b3-9534-5a6765437ad7" />
 
 - Open a .py or .ipynb file.
 - Find a .csv file in your VS Code Explorer.
@@ -24,6 +24,5 @@ To swap output modes:
 Open the Command Palette (Ctrl+Shift+P or Cmd+Shift+P), type CSV Path Importer: Switch Drop Template, and select either Pandas Boilerplate or Raw File Path Variable.
 
 ### Built With
-TypeScript * VS Code Extension API (DocumentDropEditProvider, WorkspaceConfiguration)
-
-Node.js / ESBuild
+- TypeScript * VS Code Extension API (DocumentDropEditProvider, WorkspaceConfiguration)
+- Node.js / ESBuild
