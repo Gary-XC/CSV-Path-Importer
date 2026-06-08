@@ -1,0 +1,85 @@
+{
+  "name": "csv-path-import",
+  "displayName": "CSV Auto Import",
+  "description": "streamlines data science and machine learning workflows by removing the hassle of manually finding and writing file paths. Users will be able to simply drag and drop a dataset into a Jupyter Notebook or Python script, and the extension automatically generates a reproducible, relative path. It also inserts common pandas boilerplate code, allowing data scientists to move from raw data to analysis with minimal setup.",
+  "version": "1.0.0",
+  "publisher": "GaryC-246",
+  "author": "Gary Chen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gary-XC/CSV-Path-Importer"
+  },
+  "icon": "images/image.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Data Science",
+    "Machine Learning",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "pandas",
+    "csv",
+    "data science",
+    "jupyter",
+    "machine learning"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onNotebook:jupyter-notebook"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ds-path-grabber.switchStyle",
+        "title": "DS Path Grabber: Switch Drop Template"
+      }
+    ],
+    "configuration": {
+      "title": "DS Path Grabber",
+      "properties": {
+        "ds-path-grabber.dropStyle": {
+          "type": "string",
+          "enum": [
+            "pandas",
+            "rawPath"
+          ],
+          "enumItemLabels": [
+            "Pandas Boilerplate",
+            "Raw File Path Variable"
+          ],
+          "default": "pandas",
+          "description": "Choose what code is generated when you drag and drop a dataset."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.11.0",
+    "@typescript-eslint/parser": "^7.11.0",
+    "eslint": "^8.57.0",
+    "esbuild": "^0.21.5",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.4.5",
+    "@vscode/test-cli": "^0.0.9",
+    "@vscode/test-electron": "^2.4.0"
+  }
+}
